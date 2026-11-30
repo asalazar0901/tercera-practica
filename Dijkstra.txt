@@ -1,0 +1,39 @@
+APLICACIÓN DE LOS MONTÍCULOS AL ALGORITMO DE DIJKSTRA
+Aylin Salazar Delgado
+SOFT-10 - Estructuras de Datos
+
+El algoritmo de Dijkstra encuentra las distancias más cortas desde un vértice
+de origen hacia los demás vértices de un grafo con pesos no negativos.
+Comienza asignando distancia cero al origen e infinito a los demás vértices.
+
+Un montículo mínimo permite mantener una cola de prioridad con pares formados
+por un vértice y su distancia provisional. La clave para comparar los pares es
+la distancia. Así, eliminarMin() obtiene el vértice pendiente con la menor
+distancia y permite procesar primero el candidato más cercano al origen.
+
+Al procesar un vértice se revisan sus aristas. Si la distancia al vértice actual
+más el peso de una arista es menor que la distancia conocida de su vecino,
+se actualiza esa distancia y su predecesor. Este paso se llama relajación.
+El montículo debe reflejar la nueva prioridad del vecino.
+
+Hay dos formas comunes de hacerlo. Una utiliza una operación de disminuir
+clave y un registro de las posiciones de los vértices dentro del montículo.
+La otra inserta un nuevo par con la distancia mejorada, dejando el anterior
+en la cola. En esta segunda opción, al extraer un par se descarta si su
+distancia ya no coincide con la mejor distancia registrada para ese vértice.
+
+Por ejemplo, si desde A se llega a B con costo 8 y a C con costo 2, se procesa
+C primero. Si la arista de C a B pesa 3, la distancia de B mejora a 5.
+Se actualiza su prioridad o se inserta el par (B, 5). En el segundo caso,
+el par anterior (B, 8) se descartará cuando sea extraído.
+
+Consultar la cima cuesta O(1); insertar y eliminar el mínimo cuestan O(log n).
+Con listas de adyacencia y un montículo binario con disminución de clave,
+Dijkstra tiene complejidad O((V + E) log V), donde V es la cantidad de
+vértices y E la cantidad de aristas. La variante que admite entradas antiguas
+puede almacenar O(E) pares y cuesta O((V + E) log(V + E)).
+
+La clase MinHeap de esta práctica almacena enteros. Para usarla directamente
+en Dijkstra habría que adaptarla para guardar los pares de vértice y distancia
+y compararlos por distancia. No basta con almacenar únicamente la distancia,
+porque también se necesita identificar a qué vértice pertenece.
