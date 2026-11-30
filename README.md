@@ -9,14 +9,16 @@ Se permiten números repetidos y negativos. Si el montículo está vacío, el me
 
 ## Cómo ejecutarlo
 
-Necesitás un JDK 8 o posterior. Descargá el repositorio y, desde la carpeta donde están los archivos Java, ejecutá:
+Necesitás un JDK 8 o posterior. Descargá el repositorio y, desde la carpeta principal del proyecto, ejecutá:
 
 ```sh
-javac -encoding UTF-8 -d out MinHeap.java Main.java
+javac -encoding UTF-8 -d out src/MinHeap.java src/Main.java
 java -cp out Main
 ```
 
 También podés abrir el proyecto en IntelliJ IDEA, seleccionar el JDK y ejecutar `Main.java`.
+
+Los archivos Java están en la carpeta `src/`. El README y `Dijkstra.txt` quedan en la carpeta principal.
 
 ## Cómo funciona
 
